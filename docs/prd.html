@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>WorkRadar PRD</title>
+<style>
+@page{size:A4;margin:12mm 14mm}
+body{font:9.4pt/1.38 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#1b1f2a;margin:0}
+h1{font-size:19pt;margin:0 0 1pt}h2{font-size:10.5pt;margin:9pt 0 3pt;color:#4a2fc0;border-bottom:1px solid #d9cffb;padding-bottom:1.5pt}
+p{margin:2pt 0}ul{margin:2pt 0;padding-left:13pt}li{margin:1pt 0}
+.sub{color:#5b6377;font-size:8.8pt;margin-bottom:4pt}
+table{border-collapse:collapse;width:100%;margin:3pt 0;font-size:8.6pt}th,td{border:1px solid #d5d9e4;padding:2.5pt 5pt;text-align:left;vertical-align:top}th{background:#efeaff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+.box{border:1px solid #d5d9e4;border-radius:5pt;padding:4pt 7pt}
+</style></head><body>
+<h1>WorkRadar: Product Requirements</h1>
+<div class="sub">One screen for what matters today, so managers stop hunting across Jira, GitHub, Slack and Email. Version 1.0 · MVP</div>
+
+<h2>1. Problem statement</h2>
+<p>Engineering managers learn what is on fire by checking four to five tools in sequence. Signals about priorities, blocked people and slipping deadlines are scattered, so the morning triage takes 30–45 minutes and still misses things. The cost is blocked engineers sitting idle and late escalations. <b>WorkRadar</b> consolidates these signals into one ranked, explainable view: top work today, what happened, what needs attention now, and who is blocked.</p>
+
+<h2>2. Target users</h2>
+<p><b>Primary:</b> Engineering Manager with 6–10 direct reports who uses 3+ work tools daily. <b>Secondary (post-MVP):</b> Director of Engineering needing a rollup across teams. <b>Out of scope:</b> individual contributors, PMs, executives.</p>
+
+<h2>3. User personas</h2>
+<div class="two">
+<div class="box"><b>Priya, Engineering Manager (primary)</b><br>Leads 6 engineers, 4 tools. Starts the day with 20+ unread items. <i>Goal:</i> know in 2 minutes what needs her. <i>Fear:</i> a teammate stays blocked because she missed a message.</div>
+<div class="box"><b>Marcus, Director of Engineering (secondary)</b><br>Oversees 3 teams, 25 people. Relies on managers for status. <i>Goal:</i> spot at-risk work early without extra meetings. <i>Fear:</i> hearing about a slipped release too late.</div></div>
+
+<h2>4. User journey (primary persona)</h2>
+<table><tr><th>Stage</th><th>Today (without WorkRadar)</th><th>With WorkRadar</th></tr>
+<tr><td>Start of day</td><td>Opens Slack, Jira, GitHub, email in turn</td><td>Opens one dashboard; reads the AI summary</td></tr>
+<tr><td>Triage</td><td>Mentally ranks items across tools</td><td>Sees a ranked feed with reasons for each rank</td></tr>
+<tr><td>Unblock</td><td>Finds out who is stuck by chance or by being pinged</td><td>"Who is blocked" panel names people and owners</td></tr>
+<tr><td>Act</td><td>Switches tools to reply, reassign, follow up</td><td>Assigns, snoozes or marks done from the item</td></tr>
+<tr><td>Midday check</td><td>Re-scans everything</td><td>Searches or glances at the feed; sees only what changed</td></tr></table>
+
+<h2>5. Key pain points</h2>
+<ul><li><b>Fragmentation:</b> priorities live in four places with different formats.</li>
+<li><b>Hidden blockers:</b> blocked work surfaces late, often only after someone complains.</li>
+<li><b>No ranking:</b> every tool shows its own "urgent"; none shows what is urgent for the manager.</li>
+<li><b>Notification noise:</b> real escalations are buried under routine updates.</li>
+<li><b>Context switching:</b> each tool visit costs focus time.</li></ul>
+
+<h2>6. Success metrics</h2>
+<table><tr><th>Type</th><th>Metric</th><th>Target (first 4 weeks of pilot)</th></tr>
+<tr><td>Activation</td><td>Managers who open WorkRadar on 3+ days in week 1</td><td>≥ 60%</td></tr>
+<tr><td>Outcome</td><td>Median time to identify top priorities (self-reported / timed task)</td><td>45 min → under 5 min</td></tr>
+<tr><td>Outcome</td><td>Median time a blocked item stays unresolved</td><td>−25% vs. baseline</td></tr>
+<tr><td>Trust</td><td>Share of top-5 items the manager agrees are top-5</td><td>≥ 80%</td></tr>
+<tr><td>Guardrail</td><td>"Critical" items dismissed as not relevant; summary errors reported</td><td>&lt; 10%; &lt; 2 per week</td></tr></table>
+
+<h2>7. MVP scope</h2>
+<div class="two"><div><b>In scope</b><ul><li>Single-manager web app, mock data from Jira, GitHub, Slack, Email</li><li>Dashboard with AI summary, ranked priority feed, search, item detail</li><li>Actions: assign, mark done, snooze (with undo)</li><li>Explainable rule-based ranking; empty and error states</li></ul></div>
+<div><b>Out of scope</b><ul><li>Live integrations, authentication, multi-team rollup</li><li>Write-back to source tools (actions are local in MVP)</li><li>Notifications, mobile app, custom ranking rules</li></ul></div></div>
+
+<h2>8. Assumptions</h2>
+<ul><li>Managers will trust a ranking if each item shows why it is ranked there. <i>Test: trust metric above.</i></li>
+<li>Blockers, deadlines and staleness are enough signal for a useful v1 ranking; an LLM is not needed to rank, only to summarise.</li>
+<li>Read-only access to the four tools is obtainable in a later phase. Mock data is representative of real volume (10–50 items a day).</li>
+<li>Marking done in WorkRadar without write-back is acceptable for MVP if clearly labelled.</li></ul>
+
+<h2>9. Features</h2>
+<table><tr><th style="width:50%">Must-have</th><th>Nice-to-have</th></tr>
+<tr><td><ul><li>Dashboard: stats, top priorities, who is blocked, what happened today</li><li>AI-generated daily summary</li><li>Priority feed with filters and reasons</li><li>Search across title, person, tool</li><li>Item detail with activity</li><li>Assign, mark done, snooze, undo</li><li>Empty and error states</li></ul></td>
+<td><ul><li>Live Jira / GitHub / Slack / Email connectors</li><li>Write-back of actions to source tools</li><li>Daily email or Slack digest</li><li>Tunable priority rules per team</li><li>Director rollup across teams</li><li>Feedback on ranking ("not important") to learn from</li></ul></td></tr></table>
+</body></html>

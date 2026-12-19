@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>WorkRadar AI Workflow</title>
+<style>
+@page{size:A4;margin:14mm 15mm}
+body{font:10pt/1.42 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#1b1f2a;margin:0}
+h1{font-size:19pt;margin:0 0 2pt}h2{font-size:11.5pt;margin:12pt 0 4pt;color:#4a2fc0;border-bottom:1px solid #d9cffb;padding-bottom:2pt}
+p{margin:3pt 0}ul{margin:3pt 0;padding-left:14pt}li{margin:2pt 0}.sub{color:#5b6377;font-size:9pt}
+table{border-collapse:collapse;width:100%;font-size:9pt;margin:4pt 0}th,td{border:1px solid #d5d9e4;padding:3pt 6pt;text-align:left;vertical-align:top}th{background:#efeaff}
+q{font-style:italic}
+</style></head><body>
+<h1>WorkRadar: AI Workflow</h1>
+<div class="sub">How AI was used to plan, design and build the project, what it produced, and what a human decided or changed.</div>
+
+<h2>1. AI tools used</h2>
+<table><tr><th>Tool</th><th>Used for</th></tr>
+<tr><td>Claude Code (Claude Sonnet 5.5), in VS Code</td><td>Questioning the plan (PM coach role), building the web app, writing the PRD and this document</td></tr>
+<tr><td>Claude design canvas (artifact)</td><td>High-fidelity UX design: Dashboard, Priority Feed, Item Details, Search, Empty/Error states</td></tr>
+<tr><td>Headless Chrome</td><td>Rendering the PRD and this document to PDF (not AI, tooling only)</td></tr></table>
+
+<h2>2. Significant prompts</h2>
+<table><tr><th>#</th><th>Prompt (summarised)</th><th>Purpose</th></tr>
+<tr><td>1</td><td><q>Act as a Principal PM with 15+ years of experience… ask questions first, give direction, keep it short, use PM language</q> (PM role instructions file, applied to the WorkRadar brief)</td><td>Set a challenging PM coach persona instead of a code generator</td></tr>
+<tr><td>2</td><td><q>Grill me on this plan</q></td><td>Surface gaps: persona, wedge, ranking logic, AI summary honesty, metrics, scope, error states</td></tr>
+<tr><td>3</td><td><q>Give me a recommendation on each question based on PM best practice, one question at a time</q></td><td>Turn each gap into a decision (Q1 result: Engineering Manager with 6–10 reports as primary persona)</td></tr>
+<tr><td>4</td><td><q>Build the app based on the project requirements. Do not ask me questions, follow standard practices.</q></td><td>Generate the MVP from the brief: dashboard, AI summary, feed, search, detail, assign / done / snooze</td></tr>
+<tr><td>5</td><td><q>Create the PRD, the UX design file and a short AI workflow document</q></td><td>Produce the written and design deliverables from the built product</td></tr></table>
+
+<h2>3. What AI generated</h2>
+<ul><li><b>App:</b> all source files (data.js mock data, app.js views, routing and actions, styles.css, index.html, README). A dependency-free static web app because Node was not available on the machine.</li>
+<li><b>Priority logic:</b> a rule-based scoring function with human-readable reasons per item.</li>
+<li><b>AI summary:</b> a deterministic function that writes the daily summary from the ranked items. It is a stand-in for an LLM call and is labelled as such.</li>
+<li><b>Documents and design:</b> the PRD, this document, and five UX screens on a design canvas.</li>
+<li><b>Mock data:</b> 12 realistic items across Jira, GitHub, Slack and Email for a 7-person team.</li></ul>
+
+<h2>4. What was modified by a human</h2>
+<ul><li><b>Direction and scope:</b> chose the brief, supplied the PM coaching persona and constraints (short answers, PM language, one question at a time), and told the AI to proceed with standard practices.</li>
+<li><b>Review and decisions:</b> reviewed the grilling questions and recommendations; the Engineering Manager persona recommendation was the basis for all later work.</li>
+<li><b>Manual code or copy edits:</b> [to be filled by the author before submission: list each file or section you changed by hand, for example mock-data tweaks, wording, colours].</li></ul>
+<p class="sub">Note: the summary "AI" in the app is not a live model. Anything the app presents as AI-generated is produced by rule-based code; this is a deliberate MVP shortcut.</p>
+
+<h2>5. Key trade-offs</h2>
+<table><tr><th>Decision</th><th>Chosen</th><th>Trade-off</th></tr>
+<tr><td>Ranking: rules vs. LLM</td><td>Rules, with visible reasons</td><td>Less nuanced than an LLM, but explainable, testable and free of hallucination; trust is the core metric</td></tr>
+<tr><td>AI summary</td><td>Deterministic stand-in, LLM-ready function</td><td>No live model risk or API cost in the demo, but not a true AI demonstration</td></tr>
+<tr><td>Build approach</td><td>Static HTML/JS, no framework or build</td><td>Runs anywhere and is easy to review; less scalable than React for a real product</td></tr>
+<tr><td>Data</td><td>Mock data, localStorage for actions</td><td>Fast to demo; no real integrations and no write-back to Jira or GitHub</td></tr>
+<tr><td>Design fidelity</td><td>Static, high-fidelity screens on a design canvas</td><td>Not a clickable prototype; the working app serves as the interactive demo</td></tr>
+<tr><td>Scope</td><td>One persona, MVP actions only</td><td>No director rollup, notifications or custom rules; they are listed as nice-to-have in the PRD</td></tr></table>
+</body></html>
